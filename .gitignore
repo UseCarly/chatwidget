@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+data/
+.env
+.env.local
+.env.*.local
+public/widget.js
+public/widget.js.map
+.DS_Store
+*.log
+*.tsbuildinfo
+npm-debug.log*

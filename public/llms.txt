@@ -1,0 +1,90 @@
+# ChatWidget — Agent & LLM Quickstart (llms.txt)
+
+ChatWidget is an open-source, MIT-licensed, BYOK AI chat widget (OpenAI, Anthropic Claude, OpenRouter, Google Gemini, Ollama) by UseCarly.
+
+It is designed to be installed, configured, trained, evaluated, and embedded by AI coding agents (Claude Code, Cursor, Codex, Antigravity, ChatGPT) with ZERO human intervention.
+
+## 1. Zero-Human One-Command Setup (CLI)
+
+```bash
+git clone https://github.com/UseCarly/chatwidget.git
+cd chatwidget && npm install
+
+# Non-interactive setup — configure brand, widget mode, email capture, BYOK provider & crawl docs in 1 command:
+npm run cli -- setup \
+  --brand "Acme" \
+  --color "#2563EB" \
+  --mode leadgen \
+  --email-capture after_first_message \
+  --provider openrouter \
+  --model "openai/gpt-4o-mini" \
+  --crawl "https://acme.com" \
+  --json
+
+# Run sandbox evals to verify accuracy & tool calling (exits 0 on 100% pass):
+npm run cli -- eval --json
+
+# Print embed snippet:
+npm run cli -- embed --host "https://chat.acme.com" --format html
+```
+
+Widget modes (`--mode`):
+- `simple`: Clean chat-only widget (no Home tab, no Help tab, no email gate).
+- `leadgen`: Clean chat + automatic email collection (`before_chat` or `after_first_message`).
+- `messenger`: Full Fin-style multi-tab widget (Home, Chat, searchable Help Center, proactive page triggers).
+
+## 2. Declarative Single-Call HTTP Setup (`POST /api/setup`)
+
+When the server is running (`npm run dev` or Docker), configure everything in one JSON POST:
+
+```json
+POST /api/setup
+{
+  "brandName": "Acme",
+  "accentColor": "#2563EB",
+  "mode": "leadgen",
+  "emailCollectionMode": "before_chat",
+  "provider": "openrouter",
+  "model": "openai/gpt-4o-mini",
+  "bookingUrl": "https://cal.com/acme",
+  "crawlUrls": [{ "url": "https://acme.com/docs", "maxPages": 5 }],
+  "docs": [{ "title": "Pricing", "content": "Free tier and $29/mo Pro." }],
+  "procedures": [
+    {
+      "name": "Enterprise Demo",
+      "trigger": "Visitor asks about enterprise or SSO",
+      "instructions": "Collect email, call capture_lead, and show book_meeting."
+    }
+  ]
+}
+```
+
+## 3. Built-in MCP Server (`npm run mcp`)
+
+Add to Claude Code, Cursor, or Claude Desktop MCP config:
+
+```json
+{
+  "mcpServers": {
+    "chatwidget": {
+      "command": "node",
+      "args": ["/path/to/chatwidget/bin/chatwidget.mjs", "mcp"]
+    }
+  }
+}
+```
+
+Exposed MCP tools: `configure_widget`, `crawl_website`, `add_knowledge_doc`, `add_procedure`, `run_evals`, `get_embed_code`, `list_leads`, `list_conversations`.
+
+## 4. Embed on Any Site
+
+HTML / Webflow / Shopify / Framer:
+```html
+<script src="https://YOUR_HOST/widget.js" data-api-base="https://YOUR_HOST" async></script>
+```
+
+React / Next.js:
+```tsx
+import { ChatWidgetEmbed } from "@/components/ChatWidgetEmbed";
+<ChatWidgetEmbed apiBase="https://YOUR_HOST" identify={{ name: user.name, email: user.email }} />
+```

@@ -1,0 +1,38 @@
+{
+  "name": "chatwidget",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Open-source, BYOK, Intercom Fin-grade AI support & lead-gen chat widget — built for developers and AI coding agents.",
+  "license": "MIT",
+  "bin": {
+    "chatwidget": "bin/chatwidget.mjs"
+  },
+  "scripts": {
+    "cli": "node bin/chatwidget.mjs",
+    "mcp": "node bin/chatwidget.mjs mcp",
+    "setup": "node bin/setup.mjs",
+    "dev": "npm run build:widget && next dev",
+    "build:widget": "node scripts/build-widget.mjs",
+    "watch:widget": "node scripts/build-widget.mjs --watch",
+    "build": "npm run build:widget && next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/**/*.test.ts"
+  },
+  "dependencies": {
+    "lucide-react": "^0.511.0",
+    "next": "^16.1.6",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.4",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "esbuild": "^0.25.3",
+    "tailwindcss": "^4.1.4",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3"
+  }
+}

@@ -2,19 +2,22 @@
 
 **The open-source, BYOK alternative to Intercom Fin, Zendesk AI, and Chatbase — built for developers and teams coding with AI.**
 
-Drop a Fin-grade, multi-tab AI support & lead-generation widget onto any website in 60 seconds. Zero Docker Compose jungle, zero per-seat fees, zero `$0.99/resolution` tax, and zero vendor lock-in.
+Drop a Fin-grade, 100% customizable AI support & lead-generation widget onto any website in 60 seconds. Zero Docker Compose jungle, zero per-seat fees, zero `$0.99/resolution` tax, and zero vendor lock-in.
+
+![ChatWidget embedded on a SaaS pricing page](./docs/widget-embed.png)
 
 - **Bring Your Own Key (BYOK):** OpenAI, Anthropic Claude, Google Gemini, OpenRouter, Ollama (local), or any OpenAI-compatible API — plus a **Local Demo Mode** that works immediately with zero keys.
-- **Intercom Fin-Grade Widget UX:** Multi-tab Shadow DOM widget (**Home** hero + starter prompts, **Messages** with streaming SSE + citations + action cards + feedback, **Help Center** instant doc search). Completely CSS-isolated from your host site (`~36KB` single `widget.js` bundle).
-- **Procedures & Guardrails:** Plain-English playbooks that control how the AI qualifies leads, handles refunds, books demos, or hands off to a human.
-- **Built-in & Custom Webhook Actions:** Capture leads into a built-in CRM (CSV export), display meeting booking cards, escalate to Slack/webhook/CarlyEmail, or call your own REST APIs mid-chat.
-- **Live Human Handoff Inbox:** When the AI escalates (or a visitor asks for a human), reply directly from the Studio Inbox — replies appear live inside the visitor's widget.
-- **Proactive Page-Targeting Rules:** Trigger custom lead-gen greeting bubbles on high-intent pages (e.g., `/pricing*` after 6s, `/demo*` after 3s) right inside `widget.js`.
-- **Hybrid Vector + BM25 RAG:** Works zero-key with local BM25, or compute vector embeddings via OpenAI (`text-embedding-3-small`), Gemini (`text-embedding-004`), or Ollama (`nomic-embed-text`) with 1-click re-indexing.
-- **Built-in Eval Test Bench:** Verify answer accuracy, keywords, citations, and tool calls (`capture_lead`, `escalate_to_human`) in an isolated sandbox before shipping.
-- **AI X-Ray Debugger:** Inspect exact retrieved knowledge chunks, retrieval mode (`Hybrid Vector+BM25` vs `BM25`), matched procedures, tool calls, and latency for every message.
-- **Interactive Setup Wizard (`npm run setup`):** Zero-dependency CLI that configures your brand, colors, BYOK provider, booking link, and Slack alerts in 20 seconds.
-- **Built for AI Coding Agents:** Clean TypeScript, flat `chatwidget.config.ts`, git-tracked `/knowledge/*.md`, plus `AGENTS.md`, `CLAUDE.md`, and `SKILL.md` so Claude Code, Cursor, or Antigravity can customize it in one prompt.
+- **100% UI Customizability:** Switch in one click between **Simple Chatbot**, **Chatbot + Auto Email Collection**, and **Full Fin Messenger** (Home + Chat + Help Center). Customize every color, font, size, radius, and Shadow DOM CSS — or use the headless `useChatWidget()` React hook for a completely bespoke UI.
+- **Zero-Human AI Agent Setup:** Non-interactive CLI (`npm run cli -- setup ... --json`), single-call `POST /api/setup`, built-in stdio MCP server (`npm run mcp`), and `/llms.txt` so Claude Code, Cursor, or ChatGPT can install and verify it with zero manual clicks.
+- **Procedures, Actions & Alerts:** Plain-English playbooks for sales, refunds, or escalations; built-in `capture_lead`, `book_meeting`, and `escalate_to_human` tools; custom REST webhooks; Slack & CarlyEmail alerts.
+- **Live Human Handoff Inbox & Leads CRM:** Reply directly from Studio Inbox — replies stream right back into the visitor's live widget. Export captured leads to CSV anytime.
+- **Hybrid Vector + BM25 RAG & Eval Test Bench:** Crawl URLs, upload files, sync `/knowledge/*.md`, compute OpenAI/Gemini/Ollama vector embeddings, and verify accuracy & tool calls in an isolated sandbox.
+
+### Studio: Customize Everything & Inspect Every Answer
+
+| Visual Customizer & Widget Modes | Live Playground & Retrieval Inspector |
+|---|---|
+| ![ChatWidget Studio Customizer](./docs/studio-customize.png) | ![ChatWidget Studio Playground & Inspector](./docs/studio-playground.png) |
 
 ---
 

@@ -67,7 +67,13 @@ export function cosineSimilarity(a: number[], b: number[]): number {
 }
 
 function buildExcerpt(content: string, queryTerms: string[], maxLen = 190): string {
-  const clean = content.replace(/^#+\s*/gm, "").replace(/\s+/g, " ").trim();
+  const clean = content
+    .replace(/^#+\s*/gm, "")
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/\s+/g, " ")
+    .trim();
   if (clean.length <= maxLen) return clean;
 
   const lower = clean.toLowerCase();
